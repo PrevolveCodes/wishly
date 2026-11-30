@@ -1,0 +1,27 @@
+.tour-entry { display: flex; justify-content: flex-end; }
+button.tour-launch {
+  width: auto; min-height: 40px; padding: 6px 10px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--ink); font: inherit; font-size: .875rem;
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+dialog.wish-tour {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  padding: 0; margin: 0; border: 0; overflow: hidden; background: transparent;
+}
+.wish-tour::backdrop { background: transparent; }
+.wish-tour .tour-outline {
+  position: absolute; pointer-events: none; border: 2px solid #96ceff;
+  border-radius: 10px; box-shadow: 0 0 0 200vmax rgb(9 15 29 / 74%);
+}
+.wish-tour .tour-card {
+  position: absolute; box-sizing: border-box; width: min(340px, calc(100% - 24px));
+  max-height: calc(100% - 24px); overflow: auto; border: 1px solid var(--line);
+  border-radius: 14px; padding: 16px; background: var(--white); color: var(--ink);
+  box-shadow: 0 8px 30px #0004;
+}
+.tour-card small { color: var(--muted); }
+.tour-card h2 { margin: 5px 0; font-size: 1.15rem; }
+.tour-card p { margin: 0; line-height: 1.45; font-size: .9rem; }
+.tour-buttons { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.tour-buttons button { min-height: 40px; width: auto; margin: 0; }
+.tour-buttons .tour-skip { margin-right: auto; }
