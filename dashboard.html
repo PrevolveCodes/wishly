@@ -100,6 +100,8 @@ html body.dark-mode .settings-form input:focus{border-color:#719fe1;box-shadow:0
   <link rel="stylesheet" href="mobile-layout.css?v=compact-1">
   <script src="mobile-sidebar.js?v=drawer-3" defer></script>
   <link rel="stylesheet" href="suggestions.css?v=discovery-1">
+  <link rel="stylesheet" href="guided-tour.css?v=1">
+  <script src="guided-tour.js?v=1" defer></script>
 </head>
 <body class="dashboard-page">
   <div id="dashboard-loading" role="status" aria-live="polite">
@@ -127,6 +129,7 @@ html body.dark-mode .settings-form input:focus{border-color:#719fe1;box-shadow:0
     </div>
   </aside>
   <main class="dashboard-main" id="dashboard-main">
+    <div class="tour-entry"><button type="button" class="tour-launch" data-start-tour>Take a tour</button></div>
     <div id="overview-view" class="overview-main" hidden>
     <header class="overview-heading">
       <h1 id="overview-greeting">Welcome back.</h1>

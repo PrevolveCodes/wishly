@@ -15,6 +15,8 @@
   <script type="module" src="gift-access.js?v=invite-reservations-1"></script>
   <script type="module" src="customization.js?v=bugfix-1"></script>
 <link rel="stylesheet" href="mobile-layout.css?v=compact-1">
+  <link rel="stylesheet" href="guided-tour.css?v=1">
+  <script src="guided-tour.js?v=1" defer></script>
 </head>
 <body class="gift-page">
   <header class="topbar">
@@ -23,7 +25,7 @@
   </header>
   <main class="gift-main">
     <a class="back-link" href="./">← Back to Wishly</a>
-    <section class="gift-intro"><div class="eyebrow">A LITTLE SOMETHING FOR SOMEONE</div><h1>Find their wishlist<span>.</span></h1><p>Enter the share code they gave you to view their wishlist.</p></section>
+    <section class="gift-intro"><div class="eyebrow">A LITTLE SOMETHING FOR SOMEONE</div><h1>Find their wishlist<span>.</span></h1><p>Enter the share code they gave you to view their wishlist.</p><button type="button" class="tour-launch" data-start-tour>Take a tour</button></section>
     <section class="gift-search-card">
       <form id="view-form" class="gift-search-form">
         <label for="list-code">Wishlist code</label><input id="list-code" name="code" maxlength="10" placeholder="e.g. 7K4P2Q9M3R" autocomplete="off" required>

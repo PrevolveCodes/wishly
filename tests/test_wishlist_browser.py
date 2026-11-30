@@ -131,6 +131,42 @@ class WishlistBrowserTests(unittest.TestCase):
         self.page = context.new_page()
         self.page.route("**/*", serve_fixture)
 
+    def test_guided_tours_follow_visible_controls(self):
+        page = self.page
+        for width in (390, 1440):
+            page.set_viewport_size({"width": width, "height": 840})
+            for path in ("index.html", "gift.html?code=ABCD234567",
+                         *("dashboard.html?view=" + view for view in
+                           ("overview", "make-list", "lists", "families", "suggestions", "settings"))):
+                with self.subTest(width=width, path=path):
+                    page.goto(ORIGIN + "/" + path)
+                    if path.endswith("view=lists"):
+                        page.locator(".open-owned-list").first.click()
+                        expect(page.locator("#add-item")).to_be_visible()
+                    launch = page.get_by_role("button", name="Take a tour")
+                    launch.click()
+                    dialog = page.locator(".wish-tour")
+                    expect(dialog).to_be_visible()
+                    count = int(dialog.locator("small").inner_text().split()[-1])
+                    self.assertGreaterEqual(count, 2)
+                    for step in range(1, count + 1):
+                        expect(dialog.locator("small")).to_have_text(f"Step {step} of {count}")
+                        rect = dialog.locator(".tour-card").bounding_box()
+                        self.assertTrue(0 <= rect["x"] <= width - rect["width"] + 1)
+                        if step == 2:
+                            dialog.get_by_role("button", name="Back").click()
+                            expect(dialog.locator("small")).to_have_text(f"Step 1 of {count}")
+                            dialog.get_by_role("button", name="Next").click()
+                        dialog.get_by_role("button", name="Finish" if step == count else "Next").click()
+                    expect(dialog).to_be_hidden()
+                    expect(launch).to_be_focused()
+                    launch.click()
+                    if width == 1440:
+                        page.keyboard.press("Escape")
+                    else:
+                        dialog.get_by_text("Skip tour").click()
+                    expect(dialog).to_be_hidden()
+
     def test_create_view_hides_saved_lists(self):
         self.page.goto(ORIGIN + "/dashboard.html?view=make-list")
         expect(self.page.locator("#make-a-list")).to_be_visible()
