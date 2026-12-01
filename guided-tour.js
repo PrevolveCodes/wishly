@@ -1,6 +1,5 @@
 (() => {
-  const launch = document.querySelector('[data-start-tour]');
-  if (!launch) return;
+  let launch;
 
   const navigation = ['.mobile-sidebar-toggle, .sidebar-nav', 'Find your way around', 'Use the navigation to create a wishlist, open My Lists, find gift ideas, or visit your family group.'];
   const guides = {
@@ -27,6 +26,19 @@
       ['#add-item', 'Add a gift idea', 'Add a name, store link, price, or notes such as size and color.'],
       ['.workspace-actions summary', 'Share your wishlist', 'Open Sharing options to copy a message, show a QR code, or invite a gift organizer.'],
       ['#toggle-archived', 'Find archived lists', 'Switch between your current and archived wishlists here.']
+    ],
+    sharing: [
+      ['#copy-code', 'Share the code', 'Give this code to someone who wants to browse. They can enter it on View a Wishlist without signing in.'],
+      ['#copy-share', 'Send a wishlist link', 'Copy a ready-to-send message, then paste it into a text or email. Anyone with the link can browse your list.'],
+      ['#share-family', 'Notify family members', 'Choose a family and select who should receive a notification in Wishly.'],
+      ['#invite-gift-givers', 'Coordinate reservations', 'Choose a trusted organizer. Once they accept, they can invite gift-givers to reserve items while keeping their choices a surprise.'],
+      ['#show-qr', 'Share in person', 'Show the QR code for someone to scan, or download it to print or send later.']
+    ],
+    familyShare: [
+      ['#family-select', 'Choose your family', 'Pick the group you want to share with. If you have no groups yet, create or join one from Families.'],
+      ['#member-options', 'Choose who to notify', 'After choosing a family, select the members who should get this wishlist.'],
+      ['#share-form button[type="submit"]', 'Send the notification', 'Share and notify sends the selected people a notification inside Wishly.'],
+      ['#copy-family-link', 'Send the link yourself', 'Copy the wishlist link to paste into a message. Anyone who receives it can browse.']
     ],
     suggestions: [
       ['#idea-search', 'Find an idea', 'Search for an interest or gift, then choose an idea to add to a wishlist.'],
@@ -103,8 +115,11 @@
     target.scrollIntoView({block:'center', behavior:'instant'});
     place();
   }
-  launch.addEventListener('click', () => {
-    const view = document.querySelector('#dashboard-main')?.dataset.currentView || (document.body.classList.contains('gift-page') ? 'gift' : 'home');
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-start-tour]');
+    if (!trigger || dialog.open) return;
+    launch = trigger;
+    const view = trigger.dataset.startTour || document.querySelector('#dashboard-main')?.dataset.currentView || (document.body.classList.contains('gift-page') ? 'gift' : 'home');
     steps = guides[view].filter(([selector]) => targetFor(selector));
     if (!steps.length) return;
     index = 0;

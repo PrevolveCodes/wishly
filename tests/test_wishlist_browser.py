@@ -167,6 +167,42 @@ class WishlistBrowserTests(unittest.TestCase):
                         dialog.get_by_text("Skip tour").click()
                     expect(dialog).to_be_hidden()
 
+    def test_sharing_tours(self):
+        for width in (390, 1440):
+            with self.subTest(width=width):
+                page = self.page
+                page.set_viewport_size({"width": width, "height": 840})
+                page.goto(ORIGIN + "/dashboard.html?view=lists")
+                page.locator(".open-owned-list").first.click()
+                page.get_by_text("Sharing options", exact=True).click()
+                for label, headings in (
+                    ("Sharing tutorial", ["Share the code", "Send a wishlist link", "Notify family members",
+                                          "Coordinate reservations", "Share in person"]),
+                    ("Family sharing tutorial", ["Choose your family", "Choose who to notify",
+                                                 "Send the notification", "Send the link yourself"]),
+                ):
+                    launch = page.get_by_role("button", name=label, exact=True)
+                    launch.click()
+                    dialog = page.locator(".wish-tour")
+                    for heading in headings:
+                        expect(dialog.get_by_role("heading")).to_have_text(heading)
+                        action = "Finish" if heading == headings[-1] else "Next"
+                        dialog.get_by_role("button", name=action).click()
+                    expect(dialog).to_be_hidden()
+                    expect(launch).to_be_focused()
+                    if label == "Sharing tutorial":
+                        page.get_by_role("button", name="Share with family", exact=True).click()
+
+    def test_family_tour_preserves_selected_family(self):
+        self.enable_family_fixtures()
+        picker = self.page.locator("#family-select")
+        picker.select_option("B")
+        self.page.get_by_role("button", name="Family sharing tutorial").click()
+        self.page.get_by_role("button", name="Next", exact=True).click()
+        self.page.get_by_role("button", name="Skip tour").click()
+        expect(picker).to_have_value("B")
+        expect(self.page.locator("#share-status")).to_contain_text("B@example.test")
+
     def test_create_view_hides_saved_lists(self):
         self.page.goto(ORIGIN + "/dashboard.html?view=make-list")
         expect(self.page.locator("#make-a-list")).to_be_visible()
